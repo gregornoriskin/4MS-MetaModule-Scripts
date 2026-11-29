@@ -57,12 +57,15 @@ print("Status: Getting installed module list from settings.json...")
 moduleInfos = settings.get("moduleInfos", {})
 
 # Get the supported modules names from the yaml file and add to favorites
-print("Status: Getting supported module names from plugin and builtin data and adding to VCV Rack favorites...")     
-builtins = pluginData.get("built_in", {})
-external = pluginData.get("external", {}) 
-moduleData = {**builtins, **external} # Merge built_in and external data     
+print("Status: Getting supported module names from plugin and builtin data and adding to VCV Rack favorites...")
+builtins = pluginData["builtin"]
+print(f"Found {len(builtins)} builtin modules")
 
-for plugin_name, plugin_info in moduleData.items(): # built_in, external
+external = pluginData["external"]
+print(f"Found {len(external)} external modules")
+moduleData = {**builtins, **external} # Merge builtin and external data
+
+for plugin_name, plugin_info in moduleData.items(): # builtin, external
     slug = plugin_info.get("Slug", "") 
     included_modules = plugin_info.get("MetaModuleIncludedModules", {})
     for module_name, module_info in included_modules.items(): # AudibleInstruments, Befaco, etc.
